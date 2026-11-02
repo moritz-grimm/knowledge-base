@@ -1,6 +1,6 @@
 ---
 title: "OSI-Modell"
-description: "Das 7-Schichten-OSI-Referenzmodell: Ein Überblick über die Aufgaben, Zuständigkeiten und gängigen Protokolle der einzelnen Schichten."
+description: "Das 7-Schichten-OSI-Referenzmodell: ein Überblick über die Aufgaben, Zuständigkeiten und gängigen Protokolle der einzelnen Schichten."
 keywords:
     - OSI-Modell
     - OSI-Schicht
@@ -11,7 +11,7 @@ keywords:
     - Sitzungsschicht
     - Darstellungsschicht
     - Anwendungsschicht
-    - Netzwerken
+    - Netzwerktechnik
 tags:
     - ap2
 ---
@@ -20,72 +20,64 @@ tags:
 
 ## Überblick
 
-Das OSI (Open Systems Interconnection) Modell ist ein konzeptionelles Framework, das die Kommunikation zwischen verschiedenen Netzwerken standardisiert. Es unterteilt die Kommunikation in **7 Schichten**, jede mit einer bestimmten Funktion. Das Modell ist herstellerunabhängig und dient als Referenz, um zu verstehen, wie Protokolle miteinander interagieren.
+Das OSI-Modell (Open Systems Interconnection) ist ein konzeptionelles Framework, das die Kommunikation zwischen verschiedenen Netzwerksystemen standardisiert. Es unterteilt die Kommunikation in **7 Schichten**, von denen jede eine bestimmte Funktion hat. Das Modell ist herstellerunabhängig und dient als Referenz, um zu verstehen, wie Protokolle miteinander interagieren.
 
 ## Die 7 Schichten
 
-| #   | Name                   | Hauptverantwortlichkeit                                    |
-| --- | ---------------------- | ---------------------------------------------------------- |
-| 7   | Anwendungsschicht      | Benutzernahe Protokolle und Dienste                        |
-| 6   | Darstellungsschicht    | Datenformatierung, Kodierung, Verschlüsselung              |
-| 5   | Sitzungsschicht        | Sitzungsverwaltung zwischen Anwendungen                    |
-| 4   | Transportschicht       | End-to-End-Übermittlung zwischen Prozessen                 |
-| 3   | Vermittlungsschicht    | Logische Adressierung und Routing                          |
-| 2   | Sicherungsschicht      | Netzwerkframeübertragung innerhalb eines lokalen Netzwerks |
-| 1   | Bitübertragungsschicht | Rohbit-Übertragung über ein Medium                         |
+| #   | Name                   | Hauptverantwortlichkeit                                  | Protokolle und Standards                          |
+| --- | ---------------------- | -------------------------------------------------------- | ------------------------------------------------- |
+| 7   | Anwendungsschicht      | Benutzernahe Protokolle und Dienste                      | HTTP, HTTPS, DNS, DHCP, FTP, SMTP, SSH            |
+| 6   | Darstellungsschicht    | Datenformatierung, Kodierung, Verschlüsselung            | TLS/SSL, JSON, XML, JPEG, MPEG                    |
+| 5   | Sitzungsschicht        | Sitzungsverwaltung zwischen Anwendungen                  | NetBIOS, RPC                                      |
+| 4   | Transportschicht       | Ende-zu-Ende-Übermittlung zwischen Prozessen             | TCP, UDP                                          |
+| 3   | Vermittlungsschicht    | Logische Adressierung und Routing                        | IPv4, IPv6, ICMP, IPsec                           |
+| 2   | Sicherungsschicht      | Übertragung von Frames innerhalb eines lokalen Netzwerks | Ethernet (802.3), WLAN (802.11), ARP              |
+| 1   | Bitübertragungsschicht | Übertragung roher Bits über ein Medium                   | Ethernet (Kupfer, Glasfaser), DSL, Bluetooth-Funk |
 
 ## Die Schichten im Detail
 
-### Layer 1 – Bitübertragung
+### Schicht 1 – Bitübertragung
 
-Überträgt rohe Bits über ein physisches Medium (Kabel, Funk, Glasfaser). Definiert Spannungspegel, Pinbelegungen und Bittaktung. Es gibt kein Adressierungskonzept.
+Überträgt rohe **Bits** über ein physisches Medium (Kabel, Funk, Glasfaser). Definiert Spannungspegel, Pinbelegungen und Bittaktung. Es gibt kein Adressierungskonzept.
 
-**Beispiele:** Ethernetkabel, Wi-Fi-Funksignale, Glasfaserkabel, Hubs, Repeater
+**Geräte:** Hubs, Repeater
 
-### Layer 2 – Sicherung
+### Schicht 2 – Sicherung
 
-Verpackt Bits in **Frames** und übernimmt die Zustellung innerhalb eines einzelnen Netzwerksegments über **MAC-Adressen**. Erkennt zudem Übertragungsfehler per CRC.
+Verpackt Bits in **Frames** und übernimmt die Zustellung innerhalb eines einzelnen Netzwerksegments über **MAC-Adressen** und erkennt Übertragungsfehler per CRC.
 
 **Unterschichten:** LLC (Logical Link Control) und MAC (Media Access Control)
 
-**Beispiele:** Ethernet, Wi-Fi (802.11), ARP, Switches
+**Geräte:** Switches
 
-### Layer 3 – Vermittlung
+### Schicht 3 – Vermittlung
 
-Übernimmt die **logische Adressierung** (IP) und das Routing von Paketen über mehrere Netzwerke hinweg. Ermittelt den besten Pfad von der Quelle zum Ziel.
+Übernimmt die **logische Adressierung** (IP) und das Routing von **Paketen** über mehrere Netzwerke hinweg. Ermittelt den besten Pfad von der Quelle zum Ziel.
 
-**Beispiele:** IP (IPv4, IPv6), ICMP, Router
+**Geräte:** Router
 
-### Layer 4 – Transport
+### Schicht 4 – Transport
 
 Stellt **Ende-zu-Ende-Kommunikation** zwischen Prozessen bereit. Verwaltet Segmentierung, Reassemblierung, Flusskontrolle und Fehlerwiederherstellung.
 
-- **TCP**: verbindungsorientiert, zuverlässig, geordnete Übertragung
-- **UDP**: verbindungslos, schneller, keine Zustellgarantie
+- **TCP:** Verbindungsorientiert, zuverlässig, geordnete Übertragung, Dateneinheit **Segment**
+- **UDP:** Verbindungslos, schneller, keine Zustellgarantie, Dateneinheit **Datagramm**
 
-**Beispiele:** TCP, UDP, Portnummern
-
-### Layer 5 – Sitzung
+### Schicht 5 – Sitzung
 
 Baut **Sitzungen** (logische Verbindungen) zwischen Anwendungen auf, verwaltet und beendet sie. Unterstützt Synchronisation und Checkpointing bei langen Datenübertragungen.
 
-**Beispiele:** NetBIOS, RPC, Sitzungstoken
-
-### Layer 6 – Darstellung
+### Schicht 6 – Darstellung
 
 Übersetzt Daten zwischen Anwendungs- und Netzwerkformat. Verarbeitet Kodierung, Serialisierung, Komprimierung und Verschlüsselung.
 
-**Beispiele:** TLS/SSL (Verschlüsselung), JSON, XML, JPEG, MPEG
+### Schicht 7 – Anwendung
 
-### Layer 7 – Anwendung
-
-Die anwendungsnächste Schicht. Stellt Netzwerkdienste direkt für Anwendungen bereit. Bezieht sich nicht auf die Anwendungen selbst, sondern auf die von ihnen verwendeten Protokolle.
-
-**Beispiele:** HTTP, HTTPS, FTP, SMTP, DNS, SSH
+Bildet die benutzernächste Schicht und stellt Netzwerkdienste direkt für Anwendungen bereit. Bezieht sich nicht auf die Anwendungen selbst, sondern auf die von ihnen verwendeten Protokolle.
 
 ## Eselsbrücke
 
-Um die Schichten von unten (1) nach oben (7) zu merken:
+Um sich die Schichten von oben (7) nach unten (1) zu merken:
 
 > **A**lle **d**eutschen **S**tudenten **t**rinken **v**erschiedene **S**orten **B**ier
 
