@@ -221,7 +221,7 @@ const config: Config = {
                     ],
                 },
             ],
-            copyright: `Copyright © ${new Date().getFullYear()} Knowledge Base, Built with Docusaurus by Moritz.`,
+            copyright: `Copyright © 2026 - ${new Date().getFullYear()} Knowledge Base, Built with Docusaurus by Moritz.`,
         },
         prism: {
             theme: prismThemes.github,
